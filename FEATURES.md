@@ -199,6 +199,13 @@ IPv4 and IPv6 routing table management.
 - `List4()` - Read the IPv4 routing table
 - `List6()` - Read the IPv6 routing table
 
+**Entry API (comparable, idempotent; acts on the caller's VNET):**
+- `Entry{Dst netip.Prefix, Gateway netip.Addr, Interface string}` - zero Gateway = interface route (`route add -iface`)
+- `Add(e)` - Install; nil if already routed exactly so, `ErrConflict` if routed differently (never replaces)
+- `Del(e)` - Remove; nil if absent, `ErrConflict` if routed differently (the kernel refuses a changed route)
+- `Get(dst)` - Exact-prefix lookup (`RTM_GET` with netmask); a covering route is not a match
+- `Entries(family)` - The table for one family as comparable entries
+
 **Types:**
 - `Route` - One table entry (Family, Dst, Gateway, Index, Iface, Flags)
 - `Family` - `FamilyIPv4` or `FamilyIPv6`, taken from the destination sockaddr
@@ -340,6 +347,7 @@ Comprehensive error types:
 11. **net-bridge-up** - Bridge + epair setup
 12. **ip-addr** - IP address management
 13. **route-default** - IPv4 routing management
+14. **route-entry** - Entry API: interface route add/get/delete
 
 ## Key Features
 

@@ -14,6 +14,7 @@ import "C"
 const (
 	RTM_ADD     = C.RTM_ADD
 	RTM_DELETE  = C.RTM_DELETE
+	RTM_GET     = C.RTM_GET
 	RTM_VERSION = C.RTM_VERSION
 )
 
@@ -30,4 +31,5 @@ const (
 	RTA_DST     = C.RTA_DST
 	RTA_GATEWAY = C.RTA_GATEWAY
 	RTA_NETMASK = C.RTA_NETMASK
+	RTA_IFP     = C.RTA_IFP
 )
