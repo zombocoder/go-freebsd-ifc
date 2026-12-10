@@ -338,6 +338,14 @@ import "github.com/zombocoder/go-freebsd-ifc/route"
 | `List() ([]Route, error)`                                  | Read the whole table      | No            |
 | `List4() ([]Route, error)`                                 | Read the IPv4 table       | No            |
 | `List6() ([]Route, error)`                                 | Read the IPv6 table       | No            |
+| `Add(e Entry) error`                                       | Idempotent install; `ErrConflict` if routed differently | Yes |
+| `Del(e Entry) error`                                       | Idempotent remove; `ErrConflict` if routed differently  | Yes |
+| `Get(dst netip.Prefix) (Entry, bool, error)`               | Exact-prefix lookup       | No            |
+| `Entries(f Family) ([]Entry, error)`                       | One family as comparable entries | No     |
+
+`Entry{Dst netip.Prefix, Gateway netip.Addr, Interface string}` is comparable;
+a zero `Gateway` is an interface route (`route add -iface`). The Entry API acts
+on the calling process's VNET (see `TestVNETIsolation`, run inside a VNET jail).
 
 **Example:**
 

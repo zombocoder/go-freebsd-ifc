@@ -14,7 +14,7 @@ BUILD_FLAGS=-v
 TEST_FLAGS=-v
 
 # Example binaries (only those with main.go)
-EXAMPLES=examples/list examples/list-vlans examples/vlan-demo examples/vxlan-demo examples/tap-tun-demo examples/lagg-demo examples/ipv6-routing examples/iface-config examples/ifstats examples/comprehensive-demo examples/net-bridge-up examples/ip-addr examples/route-default
+EXAMPLES=examples/list examples/list-vlans examples/vlan-demo examples/vxlan-demo examples/tap-tun-demo examples/lagg-demo examples/ipv6-routing examples/iface-config examples/ifstats examples/comprehensive-demo examples/net-bridge-up examples/ip-addr examples/route-default examples/route-entry
 EXAMPLE_BINS=$(EXAMPLES:%=%/main)
 
 

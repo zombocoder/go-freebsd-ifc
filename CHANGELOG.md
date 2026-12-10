@@ -6,6 +6,23 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `route.Entry` API for reconcilers: `Add`, `Del`, `Get`, `Entries` over a
+  comparable `Entry{Dst netip.Prefix, Gateway netip.Addr, Interface string}`.
+  Interface (gateway-less) routes, IPv4 and IPv6, idempotent add/delete,
+  `ErrConflict` when a destination is routed differently (never replaced or
+  removed), exact-prefix `Get` (a covering route is not a match). `Del` lets
+  the kernel refuse a route that changed since it was read. Acts on the
+  calling process's VNET; verified inside a VNET jail on 15.1-p8.
+- `examples/route-entry`.
+
+### Fixed
+
+- IPv6 `RTM_GET` replies were filtered out by a routing socket opened with
+  protocol `AF_INET`; the Entry API opens its own `AF_UNSPEC` socket. The
+  existing write-only functions are unchanged.
+
 ## [1.3.0] - 2026-11-10
 
 ### Added
