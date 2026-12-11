@@ -6,6 +6,17 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-11
+
+### Fixed
+
+- Every socket the library opens (the AF_INET, AF_INET6 and PF_ROUTE sockets
+  used for ioctls, and the routing socket of the `route.Entry` API) is now
+  close-on-exec. A caller that forks and execs no longer leaks them into its
+  children.
+
+## [1.4.0] - 2026-12-10
+
 ### Added
 
 - `route.Entry` API for reconcilers: `Add`, `Del`, `Get`, `Entries` over a
@@ -158,7 +169,9 @@ Same code as 1.0.0 (the tag points to the same commit).
   promiscuous mode, statistics), `bridge`, `epair`, `vlan`, `lagg`, `tap`,
   `tun`, IPv4/IPv6 address management and routing.
 
-[Unreleased]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/zombocoder/go-freebsd-ifc/compare/v1.0.2...v1.1.0

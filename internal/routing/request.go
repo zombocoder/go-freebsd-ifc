@@ -101,6 +101,12 @@ func (r Request) Build(seq int32) ([]byte, error) {
 	return append(msg, body...), nil
 }
 
+// openRoutingSocket opens a close-on-exec AF_ROUTE raw socket so a forking
+// caller does not leak it into children.
+func openRoutingSocket() (int, error) {
+	return syscall.Socket(syscall.AF_ROUTE, syscall.SOCK_RAW|syscall.SOCK_CLOEXEC, syscall.AF_UNSPEC)
+}
+
 // Exchange sends r on a fresh routing socket of the calling process's VNET.
 // For RTM_GET it waits for the kernel's reply to this request (matched by
 // pid and sequence number) and returns the route it describes. Kernel
@@ -115,7 +121,7 @@ func Exchange(r Request) (Route, error) {
 	// AF_UNSPEC, not the AF_INET the shared helper uses: the protocol of a
 	// routing socket filters which replies it receives, and an AF_INET
 	// socket never sees the reply to an IPv6 RTM_GET.
-	fd, err := syscall.Socket(syscall.AF_ROUTE, syscall.SOCK_RAW, syscall.AF_UNSPEC)
+	fd, err := openRoutingSocket()
 	if err != nil {
 		return Route{}, fmt.Errorf("routing: open routing socket: %w", err)
 	}
