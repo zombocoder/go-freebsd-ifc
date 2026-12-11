@@ -11,15 +11,15 @@ package syscall
 #include <unistd.h>
 
 static int create_inet_socket() {
-    return socket(AF_INET, SOCK_DGRAM, 0);
+    return socket(AF_INET, SOCK_DGRAM|SOCK_CLOEXEC, 0);
 }
 
 static int create_inet6_socket() {
-    return socket(AF_INET6, SOCK_DGRAM, 0);
+    return socket(AF_INET6, SOCK_DGRAM|SOCK_CLOEXEC, 0);
 }
 
 static int create_route_socket() {
-    return socket(PF_ROUTE, SOCK_RAW, AF_INET);
+    return socket(PF_ROUTE, SOCK_RAW|SOCK_CLOEXEC, AF_INET);
 }
 
 static int get_errno() {
